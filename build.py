@@ -306,8 +306,8 @@ def format_talks(config: dict) -> str:
     df = df.sort_values("date", ascending=False)
     items = []
     for _, row in df.iterrows():
-        title = row.get("title", "").replace("_", r"\_")
-        event = row.get("event", "").replace("_", r"\_")
+        title = row.get("title", "").replace("_", r"\_").replace("&", r"\&")
+        event = row.get("event", "").replace("_", r"\_").replace("&", r"\&")
         location = row.get("location", "")
         date = row.get("date", "")[:7] if pd.notna(row.get("date")) else ""
         items.append(f"\\textbf{{{title}}}. \\textit{{{event}}}, {date}. {location}")
@@ -329,8 +329,8 @@ def format_posters(config: dict) -> str:
     df = df.sort_values("date", ascending=False)
     items = []
     for _, row in df.iterrows():
-        title = row.get("title", "").replace("_", r"\_")
-        event = row.get("event", "").replace("_", r"\_")
+        title = row.get("title", "").replace("_", r"\_").replace("&", r"\&")
+        event = row.get("event", "").replace("_", r"\_").replace("&", r"\&")
         location = row.get("location", "")
         date = row.get("date", "")[:7] if pd.notna(row.get("date")) else ""
         doi = row.get("doi", "")
